@@ -25,34 +25,46 @@ For each trial, the subject chooses between
 - a risky gamble
 - a certain payoff
 
-The model defines the subjective value of each option as
+The model defines the subjective value of each option.
 
 ### Gamble
 
-\[
-EU_g = p^\gamma x^\rho
-\]
+```text
+EU_g = (p^γ) × (x^ρ)
+```
 
-### Certain payoff
+where
 
-\[
-EU_s = c^\rho
-\]
+- `p` = probability of winning
+- `x` = gamble payoff
 
-Choice probability follows a softmax function
+### Certain Payoff
 
-\[
-P(\text{gamble})
-=
-\frac{\exp(\lambda EU_g)}
-{\exp(\lambda EU_g)+\exp(\lambda EU_s)}
-\]
+```text
+EU_s = c^ρ
+```
+
+where
+
+- `c` = certain payoff
+
+### Choice Probability
+
+Choices are generated using a Softmax decision rule.
+
+```text
+                     exp(λEU_g)
+P(gamble) = -------------------------------
+            exp(λEU_g) + exp(λEU_s)
+```
 
 where
 
 - **ρ** : risk preference parameter
 - **γ** : ambiguity preference parameter
 - **λ** : choice consistency (inverse temperature)
+
+Larger values of λ produce more deterministic choices, whereas smaller values produce noisier, more stochastic decisions.
 
 ---
 
